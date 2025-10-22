@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyBindle - Account Deletion</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #5D5D5D;
+            background-color: #F2F2F2;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #FF5349 0%, #327EBC 100%);
+            padding: 40px 30px;
+            text-align: center;
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .content {
+            padding: 40px 30px;
+        }
+        
+        .warning-box {
+            background: linear-gradient(135deg, rgba(255, 83, 73, 0.1) 0%, rgba(255, 83, 73, 0.05) 100%);
+            border: 2px solid #FF5349;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .warning-box .icon {
+            font-size: 3rem;
+            color: #FF5349;
+            margin-bottom: 15px;
+        }
+        
+        .warning-box h3 {
+            color: #FF5349;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, rgba(50, 126, 188, 0.1) 0%, rgba(50, 126, 188, 0.05) 100%);
+            border-left: 4px solid #327EBC;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .info-box .icon {
+            font-size: 2rem;
+            color: #327EBC;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: #FF5349;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin: 30px 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        h3 {
+            color: #327EBC;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 25px 0 10px 0;
+        }
+        
+        p {
+            margin: 15px 0;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+        
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+        
+        li {
+            margin: 8px 0;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        .step-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #327EBC;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .step-number {
+            background: #327EBC;
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 8px 15px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        
+        .contact-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .contact-info h3 {
+            color: #FF5349;
+            margin-bottom: 15px;
+        }
+        
+        .contact-link {
+            color: #327EBC;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .contact-link:hover {
+            text-decoration: underline;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            margin: 10px 5px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #FF5349 0%, #327EBC 100%);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #5D5D5D;
+            border: 2px solid #e9ecef;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .footer {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            text-align: center;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 30px 20px;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            h3 {
+                font-size: 1.2rem;
+            }
+            
+            .step-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Account Deletion</h1>
+            <p>How to permanently delete your MyBindle account</p>
+        </div>
+        
+        <div class="content">
+            <div class="warning-box">
+                <div class="icon">⚠️</div>
+                <h3>Important Notice</h3>
+                <p><strong>Account deletion is permanent and cannot be undone.</strong> All your data, including posts, messages, photos, videos, and files will be permanently removed from our servers.</p>
+            </div>
+            
+            <p>We understand that sometimes you may need to delete your MyBindle account. This page provides clear instructions on how to permanently delete your account and what happens to your data during this process.</p>
+            
+            <h2>Before You Delete Your Account</h2>
+            
+            <div class="info-box">
+                <div class="icon">💡</div>
+                <p><strong>Consider alternatives:</strong> If you're having issues with the app, privacy concerns, or need a break, consider temporarily deactivating your account or adjusting your privacy settings instead of permanent deletion.</p>
+            </div>
+            
+            <h3>What Will Be Deleted</h3>
+            <p>When you delete your MyBindle account, the following data will be permanently removed:</p>
+            <ul>
+                <li><strong>Profile Information:</strong> Name, photos, bio, contact details, and all profile data</li>
+                <li><strong>Content:</strong> All posts, stories, comments, likes, and shared content</li>
+                <li><strong>Messages:</strong> All direct messages, group chats, and communication history</li>
+                <li><strong>Media Files:</strong> Photos, videos, audio files, and documents stored in your drive</li>
+                <li><strong>Social Connections:</strong> Friends lists, group memberships, and page follows</li>
+                <li><strong>Calendar Data:</strong> Events, reminders, and calendar information</li>
+                <li><strong>App Settings:</strong> Preferences, notification settings, and customizations</li>
+                <li><strong>Financial Data:</strong> Payment methods, transaction history, and subscription details</li>
+                <li><strong>Analytics Data:</strong> Usage patterns and app interaction data</li>
+            </ul>
+            
+            <h3>What Happens to Other Users</h3>
+            <ul>
+                <li>Your name will be removed from their friends lists</li>
+                <li>Group conversations will show that you left the group</li>
+                <li>Your previous messages may show as "Deleted User" in some contexts</li>
+                <li>Any content you shared that was saved by others will remain with them</li>
+            </ul>
+            
+            <h2>How to Delete Your Account</h2>
+            
+            <p>You can delete your MyBindle account using any of the following methods:</p>
+            
+            <h3>Method 1: In-App Deletion (Recommended)</h3>
+            
+            <div class="step-card">
+                <span class="step-number">Step 1</span>
+                <h4>Open MyBindle App</h4>
+                <p>Launch the MyBindle app on your mobile device and ensure you're logged in to the account you want to delete.</p>
+            </div>
+            
+            <div class="step-card">
+                <span class="step-number">Step 2</span>
+                <h4>Go to Profile Settings</h4>
+                <p>Tap on your profile picture in the bottom navigation, then tap the settings icon (gear/cog) in the top right corner.</p>
+            </div>
+            
+            <div class="step-card">
+                <span class="step-number">Step 3</span>
+                <h4>Find Account Settings</h4>
+                <p>Scroll down to find "Account" or "Privacy & Security" section in the settings menu.</p>
+            </div>
+            
+            <div class="step-card">
+                <span class="step-number">Step 4</span>
+                <h4>Select Delete Account</h4>
+                <p>Look for "Delete Account" or "Account Deletion" option. This is usually located at the bottom of the account settings.</p>
+            </div>
+            
+            <div class="step-card">
+                <span class="step-number">Step 5</span>
+                <h4>Verify Your Identity</h4>
+                <p>Enter your email address associated with the account when prompted. This helps verify that you are the account owner.</p>
+            </div>
+            
+            <div class="step-card">
+                <span class="step-number">Step 6</span>
+                <h4>Confirm Deletion</h4>
+                <p>Read the deletion confirmation message carefully, check the boxes to acknowledge what will be deleted, and tap "Delete My Account" to proceed.</p>
+            </div>
+            
+            <div class="step-card">
+                <span class="step-number">Step 7</span>
+                <h4>Email Verification</h4>
+                <p>Check your email for a deletion confirmation message. Click the link in the email to complete the account deletion process.</p>
+            </div>
+            
+            <h3>Method 2: Email Request</h3>
+            
+            <p>If you're unable to access the app or having technical difficulties, you can request account deletion via email:</p>
+            
+            <div class="step-card">
+                <span class="step-number">Step 1</span>
+                <h4>Send Email Request</h4>
+                <p>Send an email to <a href="mailto:delete@mybindle.com" class="contact-link">delete@mybindle.com</a> from the email address associated with your MyBindle account.</p>
+            </div>
+            
+            <div class="step-card">
+                <span class="step-number">Step 2</span>
+                <h4>Include Required Information</h4>
+                <p>Your email must include:</p>
+                <ul>
+                    <li>Subject line: "Account Deletion Request"</li>
+                    <li>Your full name as registered on MyBindle</li>
+                    <li>Your MyBindle username or user ID</li>
+                    <li>Reason for deletion (optional)</li>
+                    <li>Confirmation statement: "I want to permanently delete my MyBindle account and understand this action cannot be undone."</li>
+                </ul>
+            </div>
+            
+            <div class="step-card">
+                <span class="step-number">Step 3</span>
+                <h4>Identity Verification</h4>
+                <p>Our support team may ask for additional verification to confirm your identity before processing the deletion request. This may include answering security questions or providing account details.</p>
+            </div>
+            
+            <div class="step-card">
+                <span class="step-number">Step 4</span>
+                <h4>Confirmation and Processing</h4>
+                <p>Once verified, we'll send you a final confirmation email. Account deletion will be processed within 48 hours of your confirmation.</p>
+            </div>
+            
+            <h2>Account Deletion Timeline</h2>
+            
+            <h3>Immediate Actions (Within 24 Hours)</h3>
+            <ul>
+                <li>Your account will be deactivated and inaccessible</li>
+                <li>Your profile will be hidden from other users</li>
+                <li>You will be removed from all groups and conversations</li>
+                <li>Active subscriptions will be cancelled</li>
+            </ul>
+            
+            <h3>Complete Deletion (Within 30 Days)</h3>
+            <ul>
+                <li>All personal data will be permanently deleted from our servers</li>
+                <li>Backup data will be purged from our systems</li>
+                <li>Third-party integrations will be notified to remove your data</li>
+                <li>Analytics data will be anonymized or deleted</li>
+            </ul>
+            
+            <h3>Legal Retention (As Required by Law)</h3>
+            <ul>
+                <li>Financial records may be retained for up to 7 years for tax and legal compliance</li>
+                <li>Some anonymized data may be retained for legitimate business purposes</li>
+                <li>Data required for ongoing legal proceedings will be preserved as necessary</li>
+            </ul>
+            
+            <h2>Frequently Asked Questions</h2>
+            
+            <h3>Can I recover my account after deletion?</h3>
+            <p>No, account deletion is permanent and irreversible. Once your account is deleted, it cannot be recovered or restored.</p>
+            
+            <h3>What happens to my premium subscription?</h3>
+            <p>Any active premium subscriptions (Trial, Lite, Elite) will be cancelled immediately. You may be eligible for a prorated refund based on your subscription terms and applicable laws.</p>
+            
+            <h3>Will my content be removed from other users' devices?</h3>
+            <p>Content that was shared and downloaded by other users (such as photos or messages they saved) may remain on their devices. We cannot control or remove content from other users' personal storage.</p>
+            
+            <h3>How long does the deletion process take?</h3>
+            <p>Account deactivation is immediate, but complete data deletion from all systems may take up to 30 days to ensure thorough removal from all servers and backups.</p>
+            
+            <h3>Can I delete my account if I'm part of ongoing investigations?</h3>
+            <p>If your account is part of ongoing legal proceedings or safety investigations, deletion may be delayed until these matters are resolved.</p>
+            
+            <h3>What about my data with third-party services?</h3>
+            <p>We will notify third-party services (like Zego for calling features) to remove your data, but you may need to contact them directly to ensure complete removal.</p>
+            
+            <div class="info-box">
+                <div class="icon">🔄</div>
+                <h3>Alternative: Temporary Deactivation</h3>
+                <p>If you're unsure about permanent deletion, consider temporarily deactivating your account instead. This hides your profile and data while preserving the option to reactivate later.</p>
+                <p>To deactivate: Go to Settings > Account > Deactivate Account</p>
+            </div>
+            
+            <div class="contact-info">
+                <h3>Need Help?</h3>
+                <p>If you have questions about account deletion or need assistance with the process:</p>
+                <p>
+                    <strong>Email:</strong> <a href="mailto:support@mybindle.com" class="contact-link">support@mybindle.com</a><br>
+                    <strong>Account Deletion:</strong> <a href="mailto:delete@mybindle.com" class="contact-link">delete@mybindle.com</a>
+                </p>
+                <p>Our support team will respond within 24 hours.</p>
+                
+                <div style="margin-top: 20px;">
+                    <a href="mailto:delete@mybindle.com" class="btn btn-primary">Request Account Deletion</a>
+                    <a href="mailto:support@mybindle.com" class="btn btn-secondary">Contact Support</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>&copy; 2025 MyBindle. All rights reserved. | <a href="#" class="contact-link">Privacy Policy</a> | <a href="#" class="contact-link">Terms of Service</a></p>
+        </div>
+    </div>
+</body>
+</html>
